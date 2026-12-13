@@ -48,10 +48,10 @@ def fetch_news():
 
     # Build buckets: for each priority, the feeds that include it
     for cat in priority:
-        if len(news_list) >= 10:
+        if len(news_list) >= 20:
             break
         for feed_info in FEEDS_CONFIG:
-            if len(news_list) >= 10:
+            if len(news_list) >= 20:
                 break
             if cat not in get_categories(feed_info):
                 continue
@@ -61,7 +61,7 @@ def fetch_news():
                 print(f"Feed failed {feed_info['name']}: {e}")
                 continue
             for entry in feed.entries[:3]:
-                if len(news_list) >= 10:
+                if len(news_list) >= 20:
                     break
                 if entry.link in EXCLUDE_SEEN:
                     continue
@@ -75,7 +75,7 @@ def fetch_news():
                     "source": feed_info["name"]
                 })
 
-    return news_list[:10]
+    return news_list[:20]
 
 def summarize_news(news_items):
     summaries = []
