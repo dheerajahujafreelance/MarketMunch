@@ -27,6 +27,8 @@ def fetch_news():
     # First prioritize fetching from business category, 2 items per source, to ensure sufficient business news
     business_feeds = [f for f in FEEDS_CONFIG if f.get("category") == "business"]
     general_feeds = [f for f in FEEDS_CONFIG if f.get("category") != "business"]
+    EXCLUDE_KEYWORDS = ["buy ", "sell ", "target of rs", "target price", "brokerage recos", "buy call", "sell call"]
+
     
     for feed_info in business_feeds:
         if len(news_list) >= 8:  # Reserve 2 slots for general news
@@ -35,6 +37,9 @@ def fetch_news():
         for entry in feed.entries[:2]:
             if len(news_list) >= 10:
                 break
+            title_lower = entry.title.lower()
+            if any(kw in title_lower for kw in EXCLUDE_KEYWORDS):
+                continue  # Skip this article, don't append to news_list
             news_list.append({
                 "title": entry.title,
                 "link": entry.link,
