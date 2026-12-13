@@ -21,6 +21,11 @@
       "category": ["business", "tech"]
     },
     {
+      "name": "NDTV",
+      "url": "https://www.ndtv.com/rss",
+      "category": ["business","tech"]
+    },
+    {
       "name": "Business Standard Top Stories",
       "url": "https://www.business-standard.com/rss/home_page_top_stories.rss",
       "category": ["business"]
