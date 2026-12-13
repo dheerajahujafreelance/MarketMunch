@@ -15,11 +15,51 @@
       "url": "https://www.business-standard.com/rss/home_page_top_stories.rss",
       "category": "business"
     },
+{
+  "feeds": [
     {
-      "name": "Moneycontrol Latest News",
-      "url": "https://www.moneycontrol.com/rss/latestnews.xml",
+      "name": "Livemint News",
+      "url": "https://www.livemint.com/rss/news",
       "category": "business"
     },
+    {
+      "name": "Business Standard Top Stories",
+      "url": "https://www.business-standard.com/rss/home_page_top_stories.rss",
+      "category": "business"
+    },
+    {
+      "name": "The Hindu BusinessLine",
+      "url": "https://www.thehindubusinessline.com/feeder/default.rss",
+      "category": "business"
+    },
+    {
+      "name": "ABP Live Business",
+      "url": "https://www.abplive.com/business/feed",
+      "category": "business"
+    },
+    {
+      "name": "NDTV Profit",
+      "url": "https://feeds.feedburner.com/ndtvprofit-latest",
+      "category": "business"
+    },
+    {
+      "name": "The Hindu Home",
+      "url": "https://www.thehindu.com/feeder/default.rss",
+      "category": "general"
+    },
+    {
+      "name": "BBC News India",
+      "url": "http://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
+      "category": "general"
+    },
+    {
+      "name": "Scroll.in All",
+      "url": "https://scroll.in/feeds/all.rss",
+      "category": "general"
+    }
+  ]
+}
+    
     {
       "name": "ABP Live Business",
       "url": "https://www.abplive.com/business/feed",
