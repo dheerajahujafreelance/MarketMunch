@@ -75,7 +75,11 @@ Write a concise 2-sentence summary in English. Output ONLY the summary, no extra
                 max_tokens=100,
                 temperature=0.3,
             )
-            summary_text = response.choices[0].message.content.strip()
+            raw_content = response.choices[0].message.content
+            summary_text = (raw_content or "").strip()
+            if not summary_text:
+                summary_text = "Summary unavailable."
+        
         except Exception as e:
             print(f"Summary failed for '{item['title']}': {e}")
             summary_text = "Summary unavailable."
