@@ -3,47 +3,62 @@
     {
       "name": "Economic Times Top Stories",
       "url": "https://economictimes.indiatimes.com/rssfeedstopstories.cms",
-      "category": "business"
+      "category": ["business"]
+    },
+    {
+      "name": "Economic Times Tech",
+      "url": "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms",
+      "category": ["business", "tech"]
     },
     {
       "name": "Livemint News",
       "url": "https://www.livemint.com/rss/news",
-      "category": "business"
+      "category": ["business"]
+    },
+    {
+      "name": "Livemint Technology",
+      "url": "https://www.livemint.com/rss/technology",
+      "category": ["business", "tech"]
     },
     {
       "name": "Business Standard Top Stories",
       "url": "https://www.business-standard.com/rss/home_page_top_stories.rss",
-      "category": "business"
+      "category": ["business"]
     },
     {
       "name": "The Hindu BusinessLine",
       "url": "https://www.thehindubusinessline.com/feeder/default.rss",
-      "category": "business"
+      "category": ["business"]
+    },
+    {
+      "name": "The Hindu Technology",
+      "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
+      "category": ["general", "tech"]
     },
     {
       "name": "ABP Live Business",
       "url": "https://www.abplive.com/business/feed",
-      "category": "business"
+      "category": ["business"]
     },
     {
       "name": "NDTV Profit",
       "url": "https://feeds.feedburner.com/ndtvprofit-latest",
-      "category": "business"
+      "category": ["business"]
     },
     {
       "name": "The Hindu Home",
       "url": "https://www.thehindu.com/feeder/default.rss",
-      "category": "general"
+      "category": ["general"]
     },
     {
       "name": "BBC News India",
       "url": "http://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
-      "category": "general"
+      "category": ["general"]
     },
     {
       "name": "Scroll.in All",
       "url": "https://scroll.in/feeds/all.rss",
-      "category": "general"
+      "category": ["general"]
     }
   ]
 }
