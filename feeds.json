@@ -11,16 +11,6 @@
       "category": ["business", "tech"]
     },
     {
-      "name": "Livemint News",
-      "url": "https://www.livemint.com/rss/news",
-      "category": ["business"]
-    },
-    {
-      "name": "Livemint Technology",
-      "url": "https://www.livemint.com/rss/technology",
-      "category": ["business", "tech"]
-    },
-    {
       "name": "NDTV",
       "url": "https://www.ndtv.com/rss",
       "category": ["business","tech"]
@@ -53,11 +43,6 @@
     {
       "name": "The Hindu Home",
       "url": "https://www.thehindu.com/feeder/default.rss",
-      "category": ["general"]
-    },
-    {
-      "name": "BBC News India",
-      "url": "http://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
       "category": ["general"]
     },
     {
