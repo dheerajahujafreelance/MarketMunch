@@ -29,7 +29,6 @@ EXCLUDE_KEYWORDS = [
 ]
 
 def get_categories(feed_info):
-    """Normalize 'category' to a list so string or list both work."""
     cats = feed_info.get("category", "general")
     if isinstance(cats, str):
         return [cats]
@@ -40,42 +39,43 @@ def is_excluded(title):
     return any(kw in t for kw in EXCLUDE_KEYWORDS)
 
 def fetch_news():
-    news_list = []
-    EXCLUDE_SEEN = set()  # avoid duplicate links
+    """
+    Each feed takes at least 1 item (skip if excluded).
+    Returns a list of dicts with 'categories' field.
+    """
+    all_items = []
+    seen_links = set()
 
-    # Priority order: business first, then tech, then general
-    priority = ["business", "tech", "general"]
+    for feed_info in FEEDS_CONFIG:
+        cats = get_categories(feed_info)
+        try:
+            feed = feedparser.parse(feed_info["url"])
+        except Exception as e:
+            print(f"Feed failed {feed_info['name']}: {e}")
+            continue
 
-    # Build buckets: for each priority, the feeds that include it
-    for cat in priority:
-        if len(news_list) >= 10:
-            break
-        for feed_info in FEEDS_CONFIG:
-            if len(news_list) >= 10:
+        taken = 0
+        for entry in feed.entries:
+            if taken >= 1:  # 每个源只取 1 条
                 break
-            if cat not in get_categories(feed_info):
+            if entry.link in seen_links:
                 continue
-            try:
-                feed = feedparser.parse(feed_info["url"])
-            except Exception as e:
-                print(f"Feed failed {feed_info['name']}: {e}")
+            if is_excluded(entry.title):
                 continue
-            for entry in feed.entries[:3]:
-                if len(news_list) >= 10:
-                    break
-                if entry.link in EXCLUDE_SEEN:
-                    continue
-                if is_excluded(entry.title):
-                    continue
-                EXCLUDE_SEEN.add(entry.link)
-                news_list.append({
-                    "title": entry.title,
-                    "link": entry.link,
-                    "summary": entry.get("summary", ""),
-                    "source": feed_info["name"]
-                })
+            seen_links.add(entry.link)
+            all_items.append({
+                "title": entry.title,
+                "link": entry.link,
+                "summary": entry.get("summary", ""),
+                "source": feed_info["name"],
+                "categories": cats
+            })
+            taken += 1
 
-    return news_list[:10]
+        if taken == 0:
+            print(f"No usable item from {feed_info['name']}")
+
+    return all_items
 
 def summarize_news(news_items):
     summaries = []
@@ -101,36 +101,85 @@ Write a concise 2-sentence summary in English. Output ONLY the summary, no extra
             "title": item["title"],
             "summary": summary_text,
             "link": item["link"],
-            "source": item.get("source", "")
+            "source": item.get("source", ""),
+            "categories": item.get("categories", ["general"])
         })
     return summaries
 
-def send_to_telegram(summaries):
-    today = datetime.now().strftime("%Y-%m-%d")
-    message = f"📰 **Daily Indian News Digest** ({today})\n\n"
-    for i, item in enumerate(summaries, 1):
-        message += f"{i}. **{item['title']}**\n"
-        message += f"   {item['summary']}\n"
-        message += f"   [{item['source']}]({item['link']})\n\n"
+def group_by_category(summaries):
+    """
+    Group by category. An item can belong to multiple categories.
+    Returns dict: {category: [items]}
+    """
+    grouped = {}
+    for item in summaries:
+        for cat in item["categories"]:
+            grouped.setdefault(cat, []).append(item)
+    return grouped
 
+def send_telegram_message(text):
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     payload = {
         "chat_id": TELEGRAM_CHAT_ID,
-        "text": message,
+        "text": text,
         "parse_mode": "Markdown",
         "disable_web_page_preview": True
     }
-    resp = requests.post(url, json=payload)
-    print("Telegram OK." if resp.status_code == 200 else f"Telegram failed: {resp.text}")
+    try:
+        resp = requests.post(url, json=payload, timeout=15)
+        if resp.status_code == 200:
+            print("Telegram message sent.")
+            return True
+        else:
+            print(f"Telegram failed: {resp.text}")
+            return False
+    except Exception as e:
+        print(f"Telegram request error: {e}")
+        return False
+
+def send_categorized_messages(summaries):
+    """
+    Split by category, sort alphabetically by category name,
+    sort items alphabetically by title within each category,
+    send one message per category.
+    """
+    grouped = group_by_category(summaries)
+    today = datetime.now().strftime("%Y-%m-%d")
+
+    for cat in sorted(grouped.keys()):
+        items = grouped[cat]
+        items_sorted = sorted(items, key=lambda x: x["title"].lower())
+
+        message = f"📰 **{cat.upper()} News** ({today})\n\n"
+        for i, item in enumerate(items_sorted, 1):
+            message += f"{i}. **{item['title']}**\n"
+            message += f"   {item['summary']}\n"
+            message += f"   [{item['source']}]({item['link']})\n\n"
+
+        print(f"Sending category: {cat} ({len(items_sorted)} items)")
+        send_telegram_message(message)
+
+        import time
+        time.sleep(0.5)
 
 def main():
     if not FEEDS_CONFIG:
         print("No feeds loaded. Exiting.")
         return
+
+    print("Fetching news (at least 1 per feed)...")
     raw_news = fetch_news()
-    print(f"Got {len(raw_news)} items.")
+    print(f"Got {len(raw_news)} items from {len(FEEDS_CONFIG)} feeds.")
+
+    if not raw_news:
+        print("No news fetched. Exiting.")
+        return
+
+    print("Summarizing via DeepSeek (OpenRouter)...")
     summarized = summarize_news(raw_news)
-    send_to_telegram(summarized)
+
+    print("Sending categorized messages alphabetically...")
+    send_categorized_messages(summarized)
 
 if __name__ == "__main__":
     main()
