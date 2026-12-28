@@ -3,12 +3,7 @@
     {
       "name": "Economic Times Top Stories",
       "url": "https://economictimes.indiatimes.com/rssfeedstopstories.cms",
-      "category": ["business"]
-    },
-    {
-      "name": "Economic Times Tech",
-      "url": "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms",
-      "category": ["business", "tech"]
+      "category": ["business","tech"]
     },
     {
       "name": "NDTV",
@@ -20,35 +15,5 @@
       "url": "https://www.business-standard.com/rss/home_page_top_stories.rss",
       "category": ["business"]
     },
-    {
-      "name": "The Hindu BusinessLine",
-      "url": "https://www.thehindubusinessline.com/feeder/default.rss",
-      "category": ["business"]
-    },
-    {
-      "name": "The Hindu Technology",
-      "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
-      "category": ["general", "tech"]
-    },
-    {
-      "name": "ABP Live Business",
-      "url": "https://www.abplive.com/business/feed",
-      "category": ["business"]
-    },
-    {
-      "name": "NDTV Profit",
-      "url": "https://feeds.feedburner.com/ndtvprofit-latest",
-      "category": ["business"]
-    },
-    {
-      "name": "The Hindu Home",
-      "url": "https://www.thehindu.com/feeder/default.rss",
-      "category": ["general"]
-    },
-    {
-      "name": "Scroll.in All",
-      "url": "https://scroll.in/feeds/all.rss",
-      "category": ["general"]
-    }
   ]
 }
