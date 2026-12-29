@@ -3,12 +3,12 @@
     {
       "name": "Economic Times Top Stories",
       "url": "https://economictimes.indiatimes.com/rssfeedstopstories.cms",
-      "category": ["business","tech"]
+      "category": ["business"]
     },
     {
       "name": "NDTV",
       "url": "https://www.ndtv.com/rss",
-      "category": ["business","tech"]
+      "category": ["tech"]
     },
     {
       "name": "Business Standard Top Stories",
