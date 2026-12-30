@@ -1,18 +1,18 @@
 {
   "feeds": [
     {
-    "name": "Mint Artificial Intelligence",
-    "url": "https://www.livemint.com/rss",
-    "category": ["technology", "ai"]
+      "name": "Mint News",
+      "url": "https://www.livemint.com/rss/news",
+      "category": ["business"]
     },
     {
-      "name": "Business Standard Markets",
-      "url": "https://business-standard.com/rss",
+      "name": "Business Standard Latest",
+      "url": "https://www.business-standard.com/rss/latest.rss",
       "category": ["business"]
     },
     {
       "name": "ET CIO Artificial Intelligence",
-      "url": "https://indiatimes.com/rss",
+      "url": "https://cio.economictimes.indiatimes.com/rss/artificial-intelligence",
       "category": ["technology", "ai"]
     }
   ]
