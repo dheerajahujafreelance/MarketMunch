@@ -2,17 +2,17 @@
   "feeds": [
     {
     "name": "Mint Artificial Intelligence",
-    "url": "https://livemint.com",
+    "url": "https://www.livemint.com/rss",
     "category": ["technology", "ai"]
     },
     {
       "name": "Business Standard Markets",
-      "url": "https://business-standard.com",
+      "url": "https://business-standard.com/rss",
       "category": ["business"]
     },
     {
       "name": "ET CIO Artificial Intelligence",
-      "url": "https://indiatimes.com",
+      "url": "https://indiatimes.com/rss",
       "category": ["technology", "ai"]
     }
   ]
