@@ -26,7 +26,7 @@ MIN_PER_CATEGORY = 5
 MAX_PER_CATEGORY = 10  
 
 def get_categories(feed_info):
-    cats = feed_info.get("category", "general")
+    cats = feed_info.get("category", "technology")
     if isinstance(cats, str):
         return [cats]
     return list(cats)
