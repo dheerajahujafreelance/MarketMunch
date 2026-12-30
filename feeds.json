@@ -6,14 +6,44 @@
       "category": ["business"]
     },
     {
+      "name": "Mint Artificial Intelligence",
+      "url": "https://www.livemint.com/rss/AI",
+      "category": ["business", "technology", "ai"]
+    },
+    {
       "name": "Business Standard Latest",
       "url": "https://www.business-standard.com/rss/latest.rss",
+      "category": ["business"]
+    },
+    {
+      "name": "Economic Times Top Stories",
+      "url": "https://economictimes.indiatimes.com/rssfeedstopstories.cms",
+      "category": ["business"]
+    },
+    {
+      "name": "The Hindu BusinessLine",
+      "url": "https://www.thehindubusinessline.com/feeder/default.rss",
       "category": ["business"]
     },
     {
       "name": "ET CIO Artificial Intelligence",
       "url": "https://cio.economictimes.indiatimes.com/rss/artificial-intelligence",
       "category": ["technology", "ai"]
+    },
+    {
+      "name": "The Hindu Technology",
+      "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
+      "category": ["technology"]
+    },
+    {
+      "name": "BBC News India",
+      "url": "http://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
+      "category": ["general"]
+    },
+    {
+      "name": "Scroll.in All",
+      "url": "https://scroll.in/feeds/all.rss",
+      "category": ["general"]
     }
   ]
 }
