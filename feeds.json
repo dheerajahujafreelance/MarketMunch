@@ -1,19 +1,19 @@
 {
   "feeds": [
     {
-      "name": "Economic Times Top Stories",
-      "url": "https://economictimes.indiatimes.com/rssfeedstopstories.cms",
+    "name": "Mint Artificial Intelligence",
+    "url": "https://livemint.com",
+    "category": ["technology", "ai"]
+    },
+    {
+      "name": "Business Standard Markets",
+      "url": "https://business-standard.com",
       "category": ["business"]
     },
     {
-      "name": "NDTV",
-      "url": "https://www.ndtv.com/rss",
-      "category": ["tech"]
-    },
-    {
-      "name": "Business Standard Top Stories",
-      "url": "https://www.business-standard.com/rss/home_page_top_stories.rss",
-      "category": ["business"]
+      "name": "ET CIO Artificial Intelligence",
+      "url": "https://indiatimes.com",
+      "category": ["technology", "ai"]
     }
   ]
 }
